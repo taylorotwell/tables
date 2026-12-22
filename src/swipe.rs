@@ -8,7 +8,9 @@ use rune_kit::{SwipeConfig, SwipeEvent, SwipeRowBounds, SwipeState};
 
 use crate::app::App;
 
-pub const BUTTON_W: f32 = 58.0;
+pub const BUTTON_W: f32 = 48.0;
+/// The round button centered in each of those widths, as in Notes.
+pub const CIRCLE: f32 = 34.0;
 pub const BUTTONS: usize = 2;
 /// Seconds without movement that end a swipe where the platform doesn't say when fingers lift.
 const IDLE: f64 = 0.12;
