@@ -15,6 +15,8 @@ pub struct Theme {
     pub header: Color,
     pub text: Color,
     pub muted: Color,
+    /// `muted` on the sidebar, made of translucent text so a selected row's colour shows through.
+    pub secondary: Color,
     pub faint: Color,
     /// Lines between cells.
     pub line: Color,
@@ -40,6 +42,7 @@ pub fn theme(dark: bool) -> Theme {
             header: c(0x222224),
             text: c(0xF2F2F5),
             muted: c(0xA1A1A8),
+            secondary: Color::srgba(0xF2F2F59A),
             faint: c(0x75757C),
             line: c(0x2D2D30),
             edge: c(0x37373A),
@@ -60,6 +63,7 @@ pub fn theme(dark: bool) -> Theme {
             header: c(0xFBFBFC),
             text: c(0x1D1D1F),
             muted: c(0x6E6E73),
+            secondary: Color::srgba(0x1D1D1F9F),
             faint: c(0x98989D),
             line: c(0xEBEBEE),
             edge: c(0xE1E1E5),

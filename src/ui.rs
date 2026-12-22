@@ -374,7 +374,7 @@ fn entry(app: &App, t: &Theme, d: &Doc, open: bool, today: f64) -> El {
                 .child(
                     text(preview)
                         .font(font(12.0, 400.0))
-                        .color(t.muted)
+                        .color(if open { t.secondary } else { t.muted })
                         .truncate()
                         .grow(1.0),
                 ),
