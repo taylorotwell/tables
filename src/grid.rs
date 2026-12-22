@@ -722,7 +722,7 @@ fn editor(app: &App, t: &Theme, layer: Layer, p: Pos, place: Place) -> El {
         )
 }
 
-fn letters(app: &App, t: &Theme, hair: f32) -> Vec<El> {
+fn letters(app: &App, t: &Theme) -> Vec<El> {
     let sheet = app.sheet();
     let sel = app.sel().rect();
     let mut out = Vec::new();
@@ -738,11 +738,6 @@ fn letters(app: &App, t: &Theme, hair: f32) -> Vec<El> {
                 .size(w, HEAD_H),
         );
         x += w;
-        out.push(
-            el().absolute(x - hair, 5.0)
-                .size(hair, HEAD_H - 10.0)
-                .fill(t.edge),
-        );
         out.push(
             el().key(format!("resize-{c}"))
                 .absolute(x - 5.0, 0.0)
@@ -832,7 +827,7 @@ pub fn view(app: &App, t: &Theme, kit: &Kit, hair: f32) -> El {
         .clip_soft(0.0)
         .on_drag(|s: &mut App, d: &mut Drag, tx: &mut Tx| pointer(s, d, tx, Zone::Strip))
         .on_secondary_press(|s: &mut App, at, tx| context_menu(s, at, tx, Zone::Strip))
-        .children(letters(app, t, hair));
+        .children(letters(app, t));
     if sheet.header {
         let head = Layer {
             rows: (0, 1),
